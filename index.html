@@ -1,0 +1,171 @@
+﻿
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>研修申込掲示板</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="pageHeader" class="container">
+    <h1>研修申込掲示板</h1>
+    <p class="sub">社内向け：研修の一覧確認と申込ができます。</p>
+  </header>
+
+  <main class="container app-shell">
+    <!-- 検索・並び替え（固定） -->
+    <section class="toolbar" id="toolbar">
+      <input id="searchInput" type="search" placeholder="タイトル・会場・担当者で検索…" />
+      <div class="sorts">
+        <label>並び替え:
+          <select id="sortSelect">
+            <option value="dateAsc">開催日が近い順</option>
+            <option value="dateDesc">開催日が遠い順</option>
+            <option value="titleAsc">タイトルA→Z</option>
+            <option value="seatDesc">残席が多い順</option>
+          </select>
+        </label>
+      </div>
+      <button id="adminToggle" class="linklike" title="管理モード切替">管理モード</button>
+    </section>
+    <!-- 管理パネル（固定） -->
+    <section id="adminPanel" class="admin sticky-admin" style="display:none;">
+      <h2>管理パネル</h2>
+<!-- 研修を追加 -->
+      <form id="createTrainingForm" class="card">
+        <h3>研修を追加</h3>
+        <div class="grid">
+          <label>研修名　　<input id="tTitle" required maxlength="200" /></label>
+          <label>担当者　　<input id="tOwner" maxlength="80" placeholder="任意" /></label>
+        </div>
+        <div class="grid">
+          <label>開始日時　<input id="tStart" type="datetime-local" required /></label>
+          <label>終了日時　<input id="tEnd" type="datetime-local" required /></label>
+        </div>
+        <div class="grid">
+          <label>会場　　　<input id="tLocation" maxlength="120" /></label>
+          <label>定員　　　<input id="tCapacity" type="number" min="1" max="9999" required /></label>
+<label>詳細　　　<textarea id="tDescription" rows="3" maxlength="1000" placeholder="概要・対象者・持ち物など"></textarea>
+        </label>
+     　 </div>
+        <div class="grid">
+          <label>公開状態　<select id="tStatus">
+              <option value="公開">公開</option>
+              <option value="非公開">非公開</option>
+            </select>
+          <span class="muted small">※「公開」で一覧に表示されます</span>
+          </label>
+
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">追加</button>
+          <button type="reset">クリア</button>
+        </div>
+      </form>
+
+      <!-- ※ご要望により「添付管理」カードは削除済み -->
+      <!-- ※「バックアップ・初期化」も削除済み -->
+    </section>
+
+    <!-- スクロール領域：カード一覧のみ -->
+    <section class="scroll-area">
+      <ul id="trainingList" class="cards"></ul>
+      <p id="emptyMessage" class="muted" style="display:none;">該当する研修が見つかりません。</p>
+    </section>
+
+    <!-- 申込モーダル -->
+    <dialog id="applyDialog">
+      <form id="applyForm" class="dialog-form" method="post">
+        <h3 id="applyTitle">研修申込</h3>
+        <input type="hidden" id="applyTrainingId" />
+        <div class="grid">
+          
+<label>氏名
+  <input
+    id="applicantName"
+    name="name"
+    required
+    maxlength="60"
+    pattern="^[^\s　]+　[^\s　]+$"
+　　required placeholder="間に全角スペース必須"
+    title="姓と名の間は必ず全角スペースで区切ってください（例：下水　太郎）"
+  />
+</label>
+
+          <label>部所 <input id="applicantDept" name="dept" maxlength="100" required placeholder="所属部所を入力" /></label>
+        </div>
+　　　　<label class="checkbox">
+  　　　<span>　　　　　　所属長へ了承済み</span><input type="checkbox" id="termsAgree" name="agree" required />
+　　　　</label>
+        <menu class="dialog-actions">
+          <button id="submitApplyBtn" class="primary" type="submit">申込する</button>
+          <button type="button" id="applyCloseBtn">閉じる</button>
+        </menu>
+        <p id="applyError" class="error" style="display:none;"></p>
+      </form>
+    </dialog>
+
+    <!-- （管理専用）添付アップロード用 hidden input（カード用） -->
+    <input id="attachFileInput" type="file" multiple style="display:none" />
+
+    <!-- 管理者ログインダイアログ -->
+    <dialog id="adminLoginDialog">
+      <form id="adminLoginForm" method="dialog" class="dialog-form">
+        <h3>管理者ログイン</h3>
+        <label>パスコード
+          <input id="adminPasscode" type="password" required autocomplete="off" />
+        </label>
+        <menu class="dialog-actions">
+          <button id="adminLoginBtn" value="default" class="primary" type="submit">ログイン</button>
+          <button id="adminCancelBtn" type="button" value="cancel" formnovalidate>キャンセル</button>
+        </menu>
+        <p id="adminLoginError" class="error" style="display:none;"></p>
+      </form>
+    </dialog>
+
+
+<!-- 🗑️ ゴミ箱ドック（右下固定） -->
+<div id="trashDock" class="trash-dock" style="display:none" aria-live="polite" aria-describedby="trashHelp">
+  <span class="trash-icon">🗑️</span>
+  <span id="trashCount" class="trash-count">0</span>
+  <span id="trashHelp" class="muted small">ドラッグで移動・クリックで管理</span>
+</div>
+
+<!-- 🗑️ ゴミ箱ダイアログ -->
+<dialog id="trashDialog">
+  <form method="dialog" class="dialog-form">
+    <h3>ゴミ箱</h3>
+    <ul id="trashList" class="trash-list"></ul>
+    <menu class="dialog-actions">
+      <button value="cancel">閉じる</button>
+    </menu>
+  </form>
+</dialog>
+
+  </main>
+
+  <footer class="container muted small">
+    <p></p>
+  </footer>
+
+  <script src="xlsx.bundle.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Water ripple filter (hidden SVG defs) -->
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="waterFlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.015" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+
+<!-- 固定ロゴ（右下） -->
+<div class="fixed-logo" aria-hidden="true">
+  <img src="logo.png" alt="" />
+</div>
+
+
+</body>
+</html>

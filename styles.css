@@ -1,0 +1,384 @@
+﻿
+:root{
+  --bg:#0b1215; /* ダーク背景 */
+  --panel:#121a1f;
+  --card:#172129;
+  --accent:#2eaadc;
+  --accent-weak:#1a6e8b;
+  --text:#e7eef3;
+  --muted:#93a4ae;
+  --ok:#35c28b;
+  --warn:#ffb84d;
+  --danger:#ff667a;
+  --border:#22303a;
+}
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;
+  background:#ffffff;
+  color:var(--text);
+}
+.container{ max-width:1080px; margin:auto; padding:16px; }
+header h1{ margin:8px 0 4px; font-size:1.6rem; }
+.sub{ color:var(--muted); margin:0; }
+
+.toolbar{
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+  margin:16px 0;
+}
+.toolbar input[type="search"]{
+  flex:1 1 320px; padding:10px 12px; background:var(--panel); color:var(--text);
+  border:1px solid var(--border); border-radius:8px;
+}
+.sorts select{
+  padding:10px 12px; background:var(--panel); color:var(--text);
+  border:1px solid var(--border); border-radius:8px;
+}
+.linklike{ background:none; border:none; color:var(--accent); cursor:pointer; }
+
+.cards{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.card{
+  background:radial-gradient(1200px 250px at -200px -100px, #15384b 0px, transparent 60%), var(--card);
+  border:1px solid var(--border); border-radius:12px; padding:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 40px rgba(22,30,36,0.24);
+}
+.card h3{ margin:0 0 6px; font-size:1.05rem; }
+.meta{ color:var(--muted); font-size:0.92rem; display:flex; gap:10px; flex-wrap:wrap; }
+.badges{ display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+.badge{
+  font-size:0.78rem; padding:3px 8px; border-radius:999px; border:1px solid var(--border);
+  background:rgba(255,255,255,0.04); color:var(--muted);
+}
+.badge.ok{ color:#b6f5da; border-color:#244b3f; background:rgba(53,194,139,0.08);}
+.badge.warn{ color:#ffe0a6; border-color:#4d3a13; background:rgba(255,184,77,0.1);}
+.badge.danger{ color:#ffd1d8; border-color:#4d1f28; background:rgba(255,102,122,0.1);}
+.actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:10px; }
+
+button{
+  padding:10px 14px; border-radius:8px; border:1px solid var(--border);
+  background:var(--panel); color:var(--text); cursor:pointer;
+}
+button.primary{ background:linear-gradient(180deg, var(--accent), var(--accent-weak)); border-color:#175a74; }
+button.primary:disabled{ opacity:0.5; cursor:not-allowed; }
+button.danger{ background:linear-gradient(180deg, #e04b4b, #b83b3b); border-color:#6e1f1f; }
+
+.muted{ color:var(--muted); }
+.small{ font-size:0.9rem; }
+
+dialog{
+  border:none; border-radius:12px; padding:0; max-width:640px; width:92%;
+  background:var(--panel); color:var(--text);
+}
+dialog::backdrop{ background:rgba(0,0,0,0.6); }
+.dialog-form{ padding:16px; }
+.dialog-form h3{ margin-top:0; }
+.dialog-form .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.dialog-form label{ display:grid; gap:6px; }
+.dialog-actions{ display:flex; gap:8px; justify-content:flex-end; }
+.error{ color:#ff98a5; }
+
+.admin{ margin-top:24px; }
+.admin .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.admin .actions{ justify-content:flex-end; }
+
+#emptyMessage{ margin-top:16px; text-align:center; }
+
+/* ===== 明色UI向けの上書き ===== */
+:root{
+  --text:#111111;
+  --muted:#4a5560;
+  --panel:#ffffff;
+  --card:#ffffff;
+  --border:#d9e1e8;
+}
+body{ color:var(--text); }
+.card{
+  background: var(--card);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset, 0 8px 28px rgba(0,0,0,0.12);
+  border-color: var(--border);
+}
+.toolbar input[type="search"], .sorts select, button{
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+button.primary{ color:#ffffff; }
+
+/* 添付 UI（カード内） */
+.attach-list { margin-top: 8px; background: rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:8px; padding:10px; }
+.attach-list h4 { margin: 0 0 6px; font-size: 0.98rem; }
+.attach-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.attach-item { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.attach-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+
+/* Excelボタン */
+button.export-excel {
+  background: linear-gradient(180deg, #28a745, #218838);
+  border-color: #1e7e34;
+  color: #ffffff;
+}
+button.export-excel:hover {
+  background: linear-gradient(180deg, #2ecc71, #28a745);
+  border-color: #1c7430;
+}
+
+/* 添付一覧ボタン（白地＋黒） */
+button.show-attach-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ccc !important;
+}
+button.show-attach-btn:hover {
+  background: #f2f2f2 !important;
+  color: #000000 !important;
+}
+
+/* カード末尾のアクション行を底揃え */
+.cards .card{ display:flex; flex-direction:column; }
+.cards .card .actions{ margin-top:auto; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+
+/* === 固定レイアウト（ヘッダー＋ツールバー＋管理パネル固定／カードのみスクロール） === */
+html, body { height: 100%; }
+body { overflow: hidden; } /* ページ全体はスクロールさせない */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto auto 1fr; /* 1: ツールバー, 2: 管理パネル, 3: 一覧 */
+  gap: 8px;
+  height: calc(100vh - var(--header-height, 0px) - var(--footer-height, 0px));
+}
+
+/* ヘッダー固定（検索欄より上も固定） */
+#pageHeader { position: sticky; top: 0; z-index: 40; background: #fff; }
+
+/* ツールバー固定：app-shell の1行目 */
+#toolbar.toolbar { position: sticky; top: 0; z-index: 30; background: #fff; margin: 0; }
+
+/* 管理パネル固定：app-shell の2行目 */
+.sticky-admin { position: sticky; top: 0; z-index: 20; background: #fff; }
+
+/* カード一覧だけがスクロール */
+.scroll-area { min-height: 0; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+
+/* 検索フォーム：フォーカス時に薄い線＋淡い発光 */
+#searchInput{ transition: border-color 140ms ease, box-shadow 140ms ease; outline: none; }
+#searchInput:focus{ border-color: rgba(10,102,194,0.45); box-shadow: 0 0 0 2px rgba(10,102,194,0.10); }
+#searchInput:focus-visible{ border-color: rgba(10,102,194,0.55); box-shadow: 0 0 0 3px rgba(10,102,194,0.12); }
+
+/* 管理モードボタン：線を消す＋フォーカスリング */
+#adminToggle{ border:none !important; background:transparent; -webkit-appearance:none; appearance:none; }
+#adminToggle:focus-visible{ outline: 2px solid #0a66c2; outline-offset: 2px; }
+
+/* === 管理モード専用：ゴミ箱ドック === */
+.trash-dock {
+ position: fixed; right: 16px; top: 16px; z-index: 2000;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 12px;
+  background: #ffffff; border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15); cursor: pointer; user-select: none;
+}
+.trash-dock .trash-icon { font-size: 18px; }
+.trash-dock .trash-count { min-width: 18px; padding: 2px 6px; border-radius: 999px; background: #e53935; color: #fff; font-size: 12px; text-align: center; }
+.trash-dock.is-dragover { outline: 3px dashed #0a66c2; outline-offset: 2px; box-shadow: 0 10px 28px rgba(10,102,194,0.25); }
+
+/* ドラッグ中の見た目 */
+.card.dragging{ opacity: 0.6; transform: scale(0.98); }
+
+/* ゴミ箱ダイアログのリスト */
+.trash-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.trash-list li {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--panel);
+}
+.trash-list .meta { color: var(--muted); font-size: 0.9rem; display:flex; gap:10px; flex-wrap:wrap; }
+.trash-list .actions { display: flex; gap: 8px; }
+
+
+
+* ===== 背景を白、タイル(カード)を青にする ===== */
+
+/* 1) 全体の背景を白に（既存指定を上書き） */
+body{
+  background: #ffffff;
+  color: #111; /* 既定文字色は濃いグレー～黒に */
+}
+
+/* 2) テーマ変数を明色UI向けに軽く調整 */
+:root{
+  --text: #111111;      /* 基本テキスト色 */
+  --muted:#5a6872;      /* サブテキスト */
+  --border:#e3e8ef;     /* 枠線 */
+  --panel:#ffffff;      /* 入力欄やダイアログの下地 */
+  --card:#0a66c2;       /* カード(タイル)の青 ※後で差し替え可 */
+  --accent:#0a66c2;     /* 主要アクセントも合わせておく */
+  --accent-weak:#084e95;
+}
+
+/* 3) カードをフラットな青ベタ＋白文字に */
+.card{
+  background: var(--card);          /* 既存の radial-gradient を打ち消し */
+  color: #ffffff;                   /* カード内は白文字でコントラスト確保 */
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 10px 28px rgba(10,102,194,0.25);
+}
+
+/* カード内の細部（見出しやメタ情報）も白系に整える */
+.card h3{ color:#ffffff; }
+.card .meta{ color: rgba(255,255,255,0.85); }
+.badge{
+  background: rgba(255,255,255,0.15);
+  color:#ffffff;
+  border-color: rgba(255,255,255,0.35);
+}
+.badge.ok{ color:#eafff5; background:rgba(255,255,255,0.18); }
+.badge.warn{ color:#fff6de; background:rgba(255,255,255,0.18); }
+.badge.danger{ color:#ffe9ee; background:rgba(255,255,255,0.18); }
+
+/* 4) 入力欄・セレクト・通常ボタンは白地＋黒文字で */
+.toolbar input[type="search"],
+.sorts select,
+button{
+  background: var(--panel);
+  color: var(--text);
+  border:1px solid var(--border);
+}
+
+/* 5) プライマリボタンは青地＋白文字（可読性を維持） */
+button.primary{
+  background: linear-gradient(180deg, var(--accent), var(--accent-weak));
+  color:#ffffff;
+  border-color:#0a4b8d;
+}
+
+/* 6) ダイアログ等の下地は白で統一 */
+dialog{
+  background: var(--panel);
+  color: var(--text);
+  border: none;
+}
+
+/* 7) リンクやリンク風ボタンは読みやすい青に */
+.linklike{ color:#0a66c2; }
+
+
+
+/*＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
+  詳細テキストを白に統一（カード内リンク・ボタン・<summary> など）
+  ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝*/
+
+
+/* 3) "詳細" という語を含む要素名／id／class を広めにホールド（保険） */
+*[id*="detail" i],
+*[class*="detail" i],
+*[id*="詳細"],
+*[class*="詳細"] {
+  color: #fff !important;
+}
+
+/* 4) 補助テキスト(.meta や .muted)もカード上では白寄りに */
+.card .meta,
+.card .muted {
+  color: rgba(255,255,255,0.9);
+}
+
+.fixed-logo {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;       /* 必ず最前面に */
+  opacity: 0.9;        /* 少し透かす(任意) */
+}
+
+.fixed-logo img {
+  width: 380px;        /* お好みで調整 */
+  height: auto;
+  pointer-events: none; /* クリックを邪魔しない */
+}
+
+
+/* 管理パネルサイズ */
+
+#tTitle {
+  width: 80%;   /* コンテナ幅いっぱいに広げる */
+  box-sizing: border-box;
+}
+
+#tOwner {
+  width: 30%;   /* コンテナ幅いっぱいに広げる */
+  box-sizing: border-box;
+}
+
+#tLocation {
+  width: 30%;   /* コンテナ幅いっぱいに広げる */
+  box-sizing: border-box;
+}
+
+#tDescription {
+  width: 80%;   /* コンテナ幅いっぱいに広げる */
+  box-sizing: border-box;
+}
+
+/* toolbar と管理パネルの間の余白を完全にゼロにする */
+#toolbar {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#adminPanel {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* 申込モーダルの「所属長へ了承済み」チェック行を横並びに */
+label.checkbox {
+  display: inline-flex;      /* 横並び */
+  align-items: center;       /* 垂直中央揃え */
+  gap: 8px;                  /* チェックと文言の間隔 */
+  margin-top: 8px;           /* 周囲との余白はお好みで */
+}
+
+/* 入力要素の行高ブレを抑える（任意） */
+label.checkbox input[type="checkbox"] {
+  margin: 0;
+  inline-size: 16px; /* 標準サイズを想定。必要に応じて調整 */
+  block-size: 16px;
+}
+
+
+/* 添付一覧のファイル名を白にする（カード内） */
+.attach-list .attach-meta strong {
+  color: #ffffff !important;
+}
+
+/* もしサイズ・日付は薄めに保ちたい場合（任意） */
+.attach-list .attach-meta span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ダーク/カラー背景上で視認性をさらに上げる（任意） */
+.attach-list .attach-meta strong {
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+
+rds .card .actions {
+  /* 既存で justify-content:flex-end; flex-wrap:wrap; が適用済み */
+}
+
+/* 「削除」と「Excel出力」を後ろにまとめ、同じ行で“中央付近”に寄せる */
+.cards .card .actions .delBtn,
+.cards .card .actions .export-excel {
+  order: 10;            /* 末尾側に回す（他のボタンより後） */
+}
+
+/* 2つのボタンを“ペア”として中央に寄せるトリック */
+.cards .card .actions .delBtn {
+  margin-left: auto;    /* ここから右側スペースを押し出す */
+}
+.cards .card .actions .export-excel {
+  /* 左右の余白バランスが崩れる場合は微調整 */
+  margin-right: auto;
+}
